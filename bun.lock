@@ -29,7 +29,6 @@
         "react-native": "0.86.3",
         "react-native-bouncy-checkbox": "^4.1.4",
         "react-native-color": "^0.0.10",
-        "react-native-document-picker": "^9.3.1",
         "react-native-gesture-handler": "~2.32.0",
         "react-native-image-picker": "^8.2.1",
         "react-native-markdown-display": "^7.0.2",
@@ -1303,8 +1302,6 @@
     "react-native-bouncy-checkbox": ["react-native-bouncy-checkbox@4.1.4", "", { "dependencies": { "@freakycoder/react-native-bounceable": "^1.0.3", "react-native-bouncy-checkbox": "^4.1.2" } }, "sha512-JK/ib8nICVhbi6RJpRQwozqEr6mHneAECSHYh6ZreMj8f27t95xiihZPrTF/rVPHWcC3FQm7+eSfgtihMXDncg=="],
 
     "react-native-color": ["react-native-color@0.0.10", "", { "dependencies": { "prop-types": "^15.6.0", "react-native-slider": "^0.11.0", "tinycolor2": "^1.4.1" }, "peerDependencies": { "react": "*", "react-native": "*" } }, "sha512-MrYIaWH/fiRXBhfJBVG7vtNF5cQQKg1rK16pU8xtlKne2Ipu+Inki1Gb/oFvaOu+zNXb5/6tss467k8zYIvMwA=="],
-
-    "react-native-document-picker": ["react-native-document-picker@9.3.1", "", { "dependencies": { "invariant": "^2.2.4" }, "peerDependencies": { "react": "*", "react-native": "*", "react-native-windows": "*" }, "optionalPeers": ["react-native-windows"] }, "sha512-Vcofv9wfB0j67zawFjfq9WQPMMzXxOZL9kBmvWDpjVuEcVK73ndRmlXHlkeFl5ZHVsv4Zb6oZYhqm9u5omJOPA=="],
 
     "react-native-drawer-layout": ["react-native-drawer-layout@4.2.11", "", { "dependencies": { "color": "^4.2.3", "use-latest-callback": "^0.2.4" }, "peerDependencies": { "react": ">= 18.2.0", "react-native": "*", "react-native-gesture-handler": ">= 2.0.0", "react-native-reanimated": ">= 2.0.0" } }, "sha512-Aua+LAZJ6L3v7ESHsNtxN2sO+hFQKsSz3EDKOLIpWni6PdQEJGFT0Mc2UnEsvFdfV743aHfODTAaHxsJ2D0uFw=="],
 
