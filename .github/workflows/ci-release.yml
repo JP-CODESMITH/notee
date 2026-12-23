@@ -93,10 +93,27 @@ jobs:
         if: steps.version.outputs.exists == 'false'
         run: |
           mkdir -p release-artifacts
-          cp android/app/build/outputs/apk/release/app-release.apk \
-            "release-artifacts/notee-${{ steps.version.outputs.tag }}-release.apk"
-          cp android/app/build/outputs/bundle/release/app-release.aab \
-            "release-artifacts/notee-${{ steps.version.outputs.tag }}-release.aab"
+          tag="${{ steps.version.outputs.tag }}"
+          apk="release-artifacts/notee-${tag}-release.apk"
+          aab="release-artifacts/notee-${tag}-release.aab"
+          checksums="release-artifacts/notee-${tag}-SHA256SUMS.txt"
+          cp android/app/build/outputs/apk/release/app-release.apk "$apk"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$aab"
+          for file in "$apk" "$aab"; do
+            sha256sum "$file" | sed 's#  .*/#  #'
+          done > "$checksums"
+          {
+            echo "## Downloads"
+            echo ""
+            echo "- \`notee-${tag}-release.apk\` — APK for direct install"
+            echo "- \`notee-${tag}-release.aab\` — AAB for Play Store"
+            echo ""
+            echo "## SHA-256 checksums"
+            echo ""
+            echo '```text'
+            cat "$checksums"
+            echo '```'
+          } > release-artifacts/release-body.md
 
       - name: Create GitHub release
         if: steps.version.outputs.exists == 'false'
@@ -104,12 +121,14 @@ jobs:
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: ${{ steps.version.outputs.tag }}
+          body_path: release-artifacts/release-body.md
           generate_release_notes: true
           draft: false
           prerelease: false
           files: |
             release-artifacts/notee-${{ steps.version.outputs.tag }}-release.apk
             release-artifacts/notee-${{ steps.version.outputs.tag }}-release.aab
+            release-artifacts/notee-${{ steps.version.outputs.tag }}-SHA256SUMS.txt
 
       - name: Summarize skipped release
         if: steps.version.outputs.exists == 'true'
