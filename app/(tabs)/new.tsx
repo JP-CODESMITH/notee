@@ -1,8 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   ScrollView,
   Text,
@@ -14,25 +13,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { TAB_BAR_CLEARANCE } from '../../constants/layout';
 
 export default function News() {
-  let username: string,
-    setUsername: (value: ((prevState: string) => string) | string) => void;
-  [username, setUsername] = useState('');
-
-  useEffect(() => {
-    const loadUsername = async () => {
-      try {
-        const savedUsername = await AsyncStorage.getItem('username');
-        if (savedUsername) {
-          setUsername(savedUsername);
-        }
-      } catch (error) {
-        console.log('Error loading username:', error);
-      }
-    };
-
-    loadUsername();
-  }, []);
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: 'white' }}>
       <StatusBar />
@@ -137,7 +117,7 @@ export default function News() {
               <View
                 style={{
                   width: '80%',
-                  height: '100%', 
+                  height: '100%',
                   justifyContent: 'center',
                 }}
               >

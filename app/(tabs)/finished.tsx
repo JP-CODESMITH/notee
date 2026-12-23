@@ -96,27 +96,6 @@ export default function Finished() {
     await updateDB(updated);
   };
 
-  const getBackground = (color: string) => {
-    switch (color) {
-      case '#C8C5CB':
-        return '#4B5563';
-      case '#EFE9F7':
-        return '#6A3EA1';
-      case '#F7DEE3':
-        return '#BE185D';
-      case '#DAF6E4':
-        return '#059669';
-      case '#FDEBAB':
-        return '#CA8A04';
-      case '#F7F6D4':
-        return '#A16207';
-      case '#EFEEF0':
-        return '#4B5563';
-      default:
-        return color || '#6B7280';
-    }
-  };
-
   return (
     <SafeAreaView style={{ backgroundColor: 'white', flex: 1 }}>
       {countedNotes === 0 ? (

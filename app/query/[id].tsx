@@ -7,31 +7,31 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useRef, useState } from 'react';
 import {
-    Alert,
-    FlatList,
-    Image,
-    KeyboardAvoidingView,
-    Platform,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  FlatList,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { Checkbox, Divider } from 'react-native-paper';
 import {
-    actions,
-    RichEditor,
-    RichToolbar,
+  actions,
+  RichEditor,
+  RichToolbar,
 } from 'react-native-pell-rich-editor';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import RoutineC from '../../components/routineC';
-import type { ChecklistItem } from '../../lib/notes';
-import { formatLastEdited } from '../../lib/notes';
 import {
-    persistField as persistNoteField,
-    persistRich as persistNoteRich,
-    removeNote as removeNoteById,
+  formatLastEdited,
+  persistField as persistNoteField,
+  persistRich as persistNoteRich,
+  removeNote as removeNoteById,
+  type ChecklistItem,
 } from '../../lib/notes';
 //@ts-config
 import ill from '../../assets/images/ill.png';
@@ -48,7 +48,9 @@ interface Todo {
   subTodo: SubTodo[]; // Array for multiple subtodos
 }
 
-let localIdSeed = Date.now();
+const currentTimestamp = () => Date.now();
+
+let localIdSeed = currentTimestamp();
 const nextLocalId = () => {
   localIdSeed += 1;
   return localIdSeed;
@@ -59,7 +61,6 @@ export default function BuyScreen() {
   const [modal, setModal] = useState(false);
   const [modall, setModall] = useState(false);
   const [colourd, setColourd] = useState('white');
-  const [colourds, setColourds] = useState('white');
   const [pinned, setPinned] = useState(false);
   const [title, setTitle] = useState('');
   const [input, setInput] = useState('');
@@ -67,7 +68,6 @@ export default function BuyScreen() {
   const { id, type } = useLocalSearchParams();
   const [note, setNote] = useState<any>(null);
   const [visiblel, setVisiblel] = useState(false);
-  const buying = 'buying';
   const [todos, setTodos] = useState<ChecklistItem[]>([]);
 
   const [todo, setTodo] = useState<Todo[]>([]);
@@ -77,7 +77,6 @@ export default function BuyScreen() {
 
   // Initialize with empty array
 
-  const [mainTodoInput, setMainTodoInput] = useState('');
   const [subTodoInputs, setSubTodoInputs] = useState<{ [key: number]: string }>(
     {},
   );
@@ -95,7 +94,6 @@ export default function BuyScreen() {
     ];
     setTodo(updated);
     saveGoalsToStorage(updated);
-    setMainTodoInput('');
   };
 
   const deleteGoal = (todoId: number) => {
@@ -123,7 +121,7 @@ export default function BuyScreen() {
             subTodo: [
               ...t.subTodo,
               {
-                ids: Date.now().toString(),
+                ids: currentTimestamp().toString(),
                 subtext: text,
                 checked: false,
               },
@@ -136,7 +134,7 @@ export default function BuyScreen() {
     setSubTodoInputs((prev) => ({ ...prev, [todoId]: '' }));
   };
   const richText = useRef<RichEditor | null>(null);
-  const [image, setImage] = useState('');
+  const [, setImage] = useState('');
   const [linkVisible, setLinkVisible] = useState(false);
   const [linkUrl, setLinkUrl] = useState('');
   const [linkText, setLinkText] = useState('');
@@ -172,9 +170,7 @@ export default function BuyScreen() {
           setFinish(Boolean(foundNote.finished));
           setTodos(Array.isArray(foundNote.rich) ? foundNote.rich : []);
           setTodo(Array.isArray(foundNote.rich) ? foundNote.rich : []);
-          setLastEdited(
-            foundNote.updatedAt ?? foundNote.createdAt ?? null,
-          );
+          setLastEdited(foundNote.updatedAt ?? foundNote.createdAt ?? null);
         }
       } catch (error) {
         console.error('Error loading note:', error);
@@ -204,14 +200,14 @@ export default function BuyScreen() {
           if (noteIndex !== -1) {
             // Update the note's rich (todos) array
             db[category][noteIndex].rich = updatedTodos;
-            db[category][noteIndex].updatedAt = Date.now();
+            db[category][noteIndex].updatedAt = currentTimestamp();
 
             // Save back to AsyncStorage
             await AsyncStorage.setItem('notesDB', JSON.stringify(db));
             setNote((prev: any) =>
-              prev ? { ...prev, updatedAt: Date.now() } : prev,
+              prev ? { ...prev, updatedAt: currentTimestamp() } : prev,
             );
-            setLastEdited(Date.now());
+            setLastEdited(currentTimestamp());
             break;
           }
         }
@@ -233,21 +229,13 @@ export default function BuyScreen() {
   ) => {
     const ok = await persistNoteField(id as string, field, value);
     if (ok) {
-      const now = Date.now();
+      const now = currentTimestamp();
       setNote((prev: any) =>
         prev ? { ...prev, [field]: value, updatedAt: now } : prev,
       );
       setLastEdited(now);
     }
     return ok;
-  };
-
-  const persistRoutine = async (next: ChecklistItem[]) => {
-    setTodos(next);
-    await persistNoteRich(id as string, next);
-    const now = Date.now();
-    setNote((prev: any) => (prev ? { ...prev, updatedAt: now } : prev));
-    setLastEdited(now);
   };
 
   const saveTitle = async (next: string) => {
@@ -284,7 +272,10 @@ export default function BuyScreen() {
 
   const addTodo = (text: string) => {
     if (!text.trim()) return;
-    const updated = [...todos, { id: Date.now(), text, checked: false }];
+    const updated = [
+      ...todos,
+      { id: currentTimestamp(), text, checked: false },
+    ];
     setTodos(updated);
     updateTodoInStorage(updated);
   };
@@ -417,8 +408,6 @@ export default function BuyScreen() {
       const dbString = await AsyncStorage.getItem('notesDB');
       const db = dbString ? JSON.parse(dbString) : {};
 
-      const categories = ['goals']; // goals only
-
       const category = 'goals';
       if (db[category]) {
         const noteIndex = db[category].findIndex(
@@ -427,12 +416,12 @@ export default function BuyScreen() {
 
         if (noteIndex !== -1) {
           db[category][noteIndex].rich = updatedGoals;
-          db[category][noteIndex].updatedAt = Date.now();
+          db[category][noteIndex].updatedAt = currentTimestamp();
           await AsyncStorage.setItem('notesDB', JSON.stringify(db));
           setNote((prev: any) =>
-            prev ? { ...prev, updatedAt: Date.now() } : prev,
+            prev ? { ...prev, updatedAt: currentTimestamp() } : prev,
           );
-          setLastEdited(Date.now());
+          setLastEdited(currentTimestamp());
         }
       }
     } catch (e) {
@@ -617,15 +606,17 @@ export default function BuyScreen() {
                       );
                       if (noteIndex !== -1) {
                         db[category][noteIndex].rich = html; // update the note's rich text
-                        db[category][noteIndex].updatedAt = Date.now();
+                        db[category][noteIndex].updatedAt = currentTimestamp();
                         await AsyncStorage.setItem(
                           'notesDB',
                           JSON.stringify(db),
                         );
                         setNote((prev: any) =>
-                          prev ? { ...prev, updatedAt: Date.now() } : prev,
+                          prev
+                            ? { ...prev, updatedAt: currentTimestamp() }
+                            : prev,
                         );
-                        setLastEdited(Date.now());
+                        setLastEdited(currentTimestamp());
                         break;
                       }
                     }
@@ -769,15 +760,17 @@ export default function BuyScreen() {
                       );
                       if (noteIndex !== -1) {
                         db[category][noteIndex].rich = html; // update the note's rich text
-                        db[category][noteIndex].updatedAt = Date.now();
+                        db[category][noteIndex].updatedAt = currentTimestamp();
                         await AsyncStorage.setItem(
                           'notesDB',
                           JSON.stringify(db),
                         );
                         setNote((prev: any) =>
-                          prev ? { ...prev, updatedAt: Date.now() } : prev,
+                          prev
+                            ? { ...prev, updatedAt: currentTimestamp() }
+                            : prev,
                         );
-                        setLastEdited(Date.now());
+                        setLastEdited(currentTimestamp());
                         break;
                       }
                     }
@@ -1092,7 +1085,8 @@ export default function BuyScreen() {
               fontFamily: 'InterRegular',
             }}
           >
-            Last edited: {formatLastEdited(lastEdited ?? note?.updatedAt ?? note?.createdAt)}
+            Last edited:{' '}
+            {formatLastEdited(lastEdited ?? note?.updatedAt ?? note?.createdAt)}
           </Text>
         </View>
         <View style={styles.footerRight}>

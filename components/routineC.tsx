@@ -25,7 +25,14 @@ interface RoutineCProps {
   onChange?: (next: ChecklistItem[]) => void;
 }
 
-export default function RoutineC({ visible, setVisible, todos, setTodos, title = '', onChange }: RoutineCProps) {
+export default function RoutineC({
+  visible,
+  setVisible,
+  todos,
+  setTodos,
+  title = '',
+  onChange,
+}: RoutineCProps) {
   const [colourk, setColourk] = useState('white');
   const [colourt, setColourt] = useState('black');
   const [inputT, setInputT] = useState('');
@@ -51,7 +58,12 @@ export default function RoutineC({ visible, setVisible, todos, setTodos, title =
     { id: 4, colour: '#FDEBAB', text: '#725A03' },
   ];
 
-  const addTodo = (todoTitle: string, text: string, colourT: string, colourK: string) => {
+  const addTodo = (
+    todoTitle: string,
+    text: string,
+    colourT: string,
+    colourK: string,
+  ) => {
     if (!text.trim()) return;
     setTodos((prev) => [
       ...prev,
@@ -75,7 +87,11 @@ export default function RoutineC({ visible, setVisible, todos, setTodos, title =
     setTodos((prev) =>
       prev.map((t) =>
         t.id === id
-          ? { ...t, checked: checked ?? !t.checked, complete: checked ?? !t.checked }
+          ? {
+              ...t,
+              checked: checked ?? !t.checked,
+              complete: checked ?? !t.checked,
+            }
           : t,
       ),
     );
@@ -163,7 +179,9 @@ export default function RoutineC({ visible, setVisible, todos, setTodos, title =
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.ui}>
-        <ScrollView style={{ paddingTop: 20, paddingLeft: 15, paddingBottom: 400 }}>
+        <ScrollView
+          style={{ paddingTop: 20, paddingLeft: 15, paddingBottom: 400 }}
+        >
           <>
             {!!title && <Text style={styles.title}>{title}</Text>}
 
@@ -275,10 +293,7 @@ export default function RoutineC({ visible, setVisible, todos, setTodos, title =
                         Alert.alert(
                           'Text field error',
                           'Check your Title or Routine, either is empty',
-                          [
-                            { text: 'Cancel', style: 'cancel' },
-                            { text: 'OK' },
-                          ],
+                          [{ text: 'Cancel', style: 'cancel' }, { text: 'OK' }],
                         );
                       } else {
                         addTodo(inputT, input, colourt, colourk);

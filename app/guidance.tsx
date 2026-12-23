@@ -35,8 +35,7 @@ export default function GuidanceScreen() {
   const [keyboardHeight, setKeyboardHeight] = useState(0);
   const [pinned, setPinned] = useState(false);
   const [finish, setFinish] = useState(false);
-  const [search, setSearch] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [search] = useState(false);
   const [modal, setModal] = useState(false);
   const [modall, setModall] = useState(false);
   const [colourd, setColourd] = useState('white');

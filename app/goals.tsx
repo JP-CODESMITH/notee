@@ -57,7 +57,6 @@ export default function GoalsScreen() {
 
   // Initialize with empty array
 
-  const [mainTodoInput, setMainTodoInput] = useState('');
   const [subTodoInputs, setSubTodoInputs] = useState<{ [key: number]: string }>(
     {},
   );
@@ -73,7 +72,6 @@ export default function GoalsScreen() {
         subTodo: [],
       },
     ]);
-    setMainTodoInput('');
   };
 
   const addSubTodo = (todoId: number, text: string) => {

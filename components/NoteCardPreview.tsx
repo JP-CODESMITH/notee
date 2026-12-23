@@ -19,16 +19,18 @@ interface Props {
 function ChecklistPreview({ note }: { note: Note }) {
   const { items, done, total } = checklistProgress(note.rich);
   if (total === 0) {
-    return (
-      <Text style={{ color: '#666', fontSize: 13 }}>Empty checklist</Text>
-    );
+    return <Text style={{ color: '#666', fontSize: 13 }}>Empty checklist</Text>;
   }
   return (
     <View>
       {items.map((t) => (
         <View
           key={String(t.id)}
-          style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: 4,
+          }}
         >
           <Ionicons
             name={t.checked ? 'checkbox' : 'square-outline'}
@@ -76,7 +78,11 @@ function GoalsPreview({ note }: { note: Note }) {
       {goals.map((g: any) => (
         <View
           key={String(g.id)}
-          style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: 4,
+          }}
         >
           <Ionicons
             name={g.checked ? 'checkmark-circle' : 'ellipse-outline'}
@@ -108,7 +114,9 @@ function GoalsPreview({ note }: { note: Note }) {
 
 function RoutinePreview({ note }: { note: Note }) {
   if (!Array.isArray(note.rich) || note.rich.length === 0) {
-    return <Text style={{ color: '#666', fontSize: 13 }}>No routine items</Text>;
+    return (
+      <Text style={{ color: '#666', fontSize: 13 }}>No routine items</Text>
+    );
   }
   const items = (note.rich as any[]).slice(0, 3);
   return (
@@ -152,13 +160,21 @@ function RoutinePreview({ note }: { note: Note }) {
   );
 }
 
-function HtmlPreview({ note, contentWidth }: { note: Note; contentWidth: number }) {
+function HtmlPreview({
+  note,
+  contentWidth,
+}: {
+  note: Note;
+  contentWidth: number;
+}) {
   const text = stripHtml(getRichText(note));
   if (!text) {
     return <Text style={{ color: '#666', fontSize: 13 }}>No content</Text>;
   }
   if (typeof note.rich === 'string' && note.rich.includes('<')) {
-    return <RenderHTML contentWidth={contentWidth} source={{ html: note.rich }} />;
+    return (
+      <RenderHTML contentWidth={contentWidth} source={{ html: note.rich }} />
+    );
   }
   return (
     <Text style={{ color: '#333', fontSize: 13 }} numberOfLines={6}>
@@ -188,7 +204,12 @@ export default function NoteCardPreview({ note, contentWidth = 160 }: Props) {
           {note.image ? (
             <Image
               source={{ uri: note.image }}
-              style={{ height: 80, width: '100%', borderRadius: 8, marginBottom: 6 }}
+              style={{
+                height: 80,
+                width: '100%',
+                borderRadius: 8,
+                marginBottom: 6,
+              }}
             />
           ) : null}
           <HtmlPreview note={note} contentWidth={contentWidth} />

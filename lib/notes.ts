@@ -65,10 +65,7 @@ export function getCategory(n: Partial<Note>): NoteCategory {
 export function getBackgroundColor(n: Partial<Note>): string {
   const v: any = n as any;
   return (
-    n.backgroundColor ??
-    v.backgroundcolor ??
-    v.backgroudcolor ??
-    '#FFFFFF'
+    n.backgroundColor ?? v.backgroundcolor ?? v.backgroudcolor ?? '#FFFFFF'
   );
 }
 
@@ -84,7 +81,10 @@ export function getRichText(n: Partial<Note>): string {
 }
 
 export function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  return html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 export function formatLastEdited(ts?: number): string {
@@ -304,7 +304,10 @@ export async function removeNote(noteId: string | number): Promise<boolean> {
 }
 
 /** Goal progress helper for previews: { done, total }. */
-export function goalProgress(rich: Note['rich']): { done: number; total: number } {
+export function goalProgress(rich: Note['rich']): {
+  done: number;
+  total: number;
+} {
   if (!Array.isArray(rich)) return { done: 0, total: 0 };
   let total = 0;
   let done = 0;
@@ -325,7 +328,11 @@ export function goalProgress(rich: Note['rich']): { done: number; total: number 
 export function checklistProgress(
   rich: Note['rich'],
   limit = 4,
-): { items: { id: string | number; text: string; checked: boolean }[]; done: number; total: number } {
+): {
+  items: { id: string | number; text: string; checked: boolean }[];
+  done: number;
+  total: number;
+} {
   if (!Array.isArray(rich)) return { items: [], done: 0, total: 0 };
   const items = (rich as any[])
     .filter((t) => t && typeof t.text === 'string')

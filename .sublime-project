@@ -7,14 +7,14 @@
         "node_modules",
         "dist",
         "build",
-        ".expo"
-      ]
-    }
+        ".expo",
+      ],
+    },
   ],
   "settings": {
     "tab_size": 2,
     "translate_tabs_to_spaces": true,
     "auto_complete": true,
-    "auto_complete_commit_on_tab": true
-  }
+    "auto_complete_commit_on_tab": true,
+  },
 }

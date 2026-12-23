@@ -1,41 +1,43 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Stack } from "expo-router";
-import React, { useEffect, useState } from "react";
-import "react-native-reanimated";
-import AppProvider from "../context/globalContext";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Stack } from 'expo-router';
+import React, { useEffect, useState } from 'react';
+import 'react-native-reanimated';
+import AppProvider from '../context/globalContext';
 
-import { useColorScheme } from "@/hooks/use-color-scheme";
-import { Inter_400Regular, Inter_900Black } from "@expo-google-fonts/inter";
-import { useFonts } from "expo-font";
-import * as SplashScreen from "expo-splash-screen";
-export const unstable_settings = { anchor: "(tabs)" };
+import { Inter_400Regular, Inter_900Black } from '@expo-google-fonts/inter';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
+export const unstable_settings = { anchor: '(tabs)' };
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
   const [isLoading, setIsLoading] = useState(true);
   const [hasSeenOnboarding, setHasSeenOnboarding] = useState(false);
-  const [login, setLogin] = useState(false);
   const [fontloaded, fonterror] = useFonts({
     InterBold: Inter_900Black,
     InterRegular: Inter_400Regular,
   });
-     useEffect(() => {
+  useEffect(() => {
     if (fontloaded || fonterror) {
       SplashScreen.hideAsync();
     }
   }, [fontloaded, fonterror]);
 
-  
   useEffect(() => {
     const initStorage = async () => {
       try {
-        const data = await AsyncStorage.getItem("notesDB");
+        const data = await AsyncStorage.getItem('notesDB');
         if (!data) {
-          const initialData = { idea: [], guidance: [], goals: [], routine:[],buying:[] };
-          await AsyncStorage.setItem("notesDB", JSON.stringify(initialData));
+          const initialData = {
+            idea: [],
+            guidance: [],
+            goals: [],
+            routine: [],
+            buying: [],
+          };
+          await AsyncStorage.setItem('notesDB', JSON.stringify(initialData));
         }
       } catch (e) {
-        console.warn("Error initializing DB:", e);
+        console.warn('Error initializing DB:', e);
       }
     };
 
@@ -44,17 +46,17 @@ export default function RootLayout() {
 
   useEffect(() => {
     const checkOnboarding = async () => {
-      const seen = await AsyncStorage.getItem("hasSeenOnboarding");
-      if (seen === "true") {
+      const seen = await AsyncStorage.getItem('hasSeenOnboarding');
+      if (seen === 'true') {
         setHasSeenOnboarding(true);
       }
       setIsLoading(false);
     };
     checkOnboarding();
     const checklog = async () => {
-      const log = await AsyncStorage.getItem("login");
-      if (log === "true") {
-        setLogin(true);
+      const log = await AsyncStorage.getItem('login');
+      if (log === 'true') {
+        // login state is not currently used by the UI
       }
       setIsLoading(false);
     };
@@ -73,7 +75,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
           name="modal"
-          options={{ presentation: "modal", title: "Modal" }}
+          options={{ presentation: 'modal', title: 'Modal' }}
         />
         <Stack.Screen name="query" options={{ headerShown: false }} />
         <Stack.Screen name="buy" options={{ headerShown: false }} />

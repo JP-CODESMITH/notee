@@ -1,6 +1,6 @@
-import { Ionicons } from "@expo/vector-icons";
-import { Tabs } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { Ionicons } from '@expo/vector-icons';
+import { Tabs } from 'expo-router';
+import { StyleSheet, Text, View } from 'react-native';
 
 export default function TabsLayout() {
   return (
@@ -9,14 +9,14 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarShowLabel: false, // we render labels manually
         tabBarStyle: {
-          position: "absolute",
-          justifyContent: "center",
-          alignItems: "center",
+          position: 'absolute',
+          justifyContent: 'center',
+          alignItems: 'center',
           paddingTop: 15,
           bottom: 25,
           left: 20,
           right: 20,
-          backgroundColor: "#ffffff",
+          backgroundColor: '#ffffff',
           borderRadius: 15,
           height: 70,
           ...styles.shadow,
@@ -27,16 +27,16 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
+          title: 'Home',
           tabBarIcon: ({ focused }) => (
-            <View style={{ alignItems: "center", justifyContent: "center" }}>
+            <View style={{ alignItems: 'center', justifyContent: 'center' }}>
               <Ionicons
-                name={focused ? "home" : "home-outline"}
+                name={focused ? 'home' : 'home-outline'}
                 size={28}
-                color={focused ? "#6A3EA1" : "gray"}
+                color={focused ? '#6A3EA1' : 'gray'}
               />
               <Text
-                style={{ color: focused ? "#6A3EA1" : "gray", fontSize: 8 }}
+                style={{ color: focused ? '#6A3EA1' : 'gray', fontSize: 8 }}
               >
                 Home
               </Text>
@@ -49,16 +49,16 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="finished"
         options={{
-          title: "Finished",
+          title: 'Finished',
           tabBarIcon: ({ focused }) => (
-            <View style={{ alignItems: "center", justifyContent: "center" }}>
+            <View style={{ alignItems: 'center', justifyContent: 'center' }}>
               <Ionicons
-                name={focused ? "checkmark-done" : "checkmark-done-outline"}
+                name={focused ? 'checkmark-done' : 'checkmark-done-outline'}
                 size={28}
-                color={focused ? "#6A3EA1" : "gray"}
+                color={focused ? '#6A3EA1' : 'gray'}
               />
               <Text
-                style={{ color: focused ? "#6A3EA1" : "gray", fontSize: 8 }}
+                style={{ color: focused ? '#6A3EA1' : 'gray', fontSize: 8 }}
               >
                 Finished
               </Text>
@@ -71,12 +71,12 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="new"
         options={{
-          title: "News",
+          title: 'News',
           tabBarIcon: ({ focused }) => (
             <View
               style={{
-                alignItems: "center",
-                justifyContent: "center",
+                alignItems: 'center',
+                justifyContent: 'center',
                 top: -30,
               }}
             >
@@ -85,9 +85,9 @@ export default function TabsLayout() {
                   width: 70,
                   height: 70,
                   borderRadius: 35,
-                  backgroundColor: focused ? "#6A3EA1" : "gray",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  backgroundColor: focused ? '#6A3EA1' : 'gray',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                   ...styles.shadow,
                 }}
               >
@@ -99,7 +99,7 @@ export default function TabsLayout() {
               </View>
               <Text
                 style={{
-                  color: focused ? "#6A3EA1" : "gray",
+                  color: focused ? '#6A3EA1' : 'gray',
                   fontSize: 8,
                   marginTop: 5,
                 }}
@@ -115,16 +115,16 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="search"
         options={{
-          title: "Search",
+          title: 'Search',
           tabBarIcon: ({ focused }) => (
-            <View style={{ alignItems: "center", justifyContent: "center" }}>
+            <View style={{ alignItems: 'center', justifyContent: 'center' }}>
               <Ionicons
-                name={focused ? "search" : "search-outline"}
+                name={focused ? 'search' : 'search-outline'}
                 size={28}
-                color={focused ? "#6A3EA1" : "gray"}
+                color={focused ? '#6A3EA1' : 'gray'}
               />
               <Text
-                style={{ color: focused ? "#6A3EA1" : "gray", fontSize: 8 }}
+                style={{ color: focused ? '#6A3EA1' : 'gray', fontSize: 8 }}
               >
                 Search
               </Text>
@@ -137,16 +137,16 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="settings"
         options={{
-          title: "Settings",
+          title: 'Settings',
           tabBarIcon: ({ focused }) => (
-            <View style={{ alignItems: "center", justifyContent: "center" }}>
+            <View style={{ alignItems: 'center', justifyContent: 'center' }}>
               <Ionicons
-                name={focused ? "settings" : "settings-outline"}
+                name={focused ? 'settings' : 'settings-outline'}
                 size={28}
-                color={focused ? "#6A3EA1" : "gray"}
+                color={focused ? '#6A3EA1' : 'gray'}
               />
               <Text
-                style={{ color: focused ? "#6A3EA1" : "gray", fontSize: 8 }}
+                style={{ color: focused ? '#6A3EA1' : 'gray', fontSize: 8 }}
               >
                 Settings
               </Text>
@@ -160,7 +160,7 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   shadow: {
-    shadowColor: "#7F5Df0",
+    shadowColor: '#7F5Df0',
     shadowOffset: {
       width: 0,
       height: 10,

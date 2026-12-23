@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import {
@@ -118,7 +117,9 @@ export default function Search() {
       </View>
 
       <View style={{ flex: 1, padding: 16 }}>
-        <Text style={{ fontFamily: 'InterBold', fontSize: 15, marginBottom: 8 }}>
+        <Text
+          style={{ fontFamily: 'InterBold', fontSize: 15, marginBottom: 8 }}
+        >
           Search Result
         </Text>
 

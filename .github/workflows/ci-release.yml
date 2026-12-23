@@ -1,0 +1,122 @@
+name: CI and Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (defaults to v<expo.version> from app.json)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks-and-release:
+    name: Lint, typecheck, build and release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check formatting (Prettier)
+        run: bunx prettier --check .
+
+      - name: Lint (ESLint, warnings are errors)
+        run: bunx eslint . --max-warnings=0
+
+      - name: Typecheck (TypeScript compile check)
+        run: bun run typecheck
+
+      - name: Determine release tag
+        id: version
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            tag="$INPUT_TAG"
+          else
+            version="$(node -p "require('./app.json').expo.version")"
+            if [ -z "$version" ] || [ "$version" = "undefined" ]; then
+              echo "::error::Could not read expo.version from app.json"
+              exit 1
+            fi
+            tag="v${version}"
+          fi
+
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Tag ${tag} already exists; release will be skipped."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prebuild Android project
+        if: steps.version.outputs.exists == 'false'
+        env:
+          EXPO_NO_TELEMETRY: '1'
+        run: bunx expo prebuild --platform android --no-install
+
+      - name: Build release APK and AAB
+        if: steps.version.outputs.exists == 'false'
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease bundleRelease --no-daemon
+
+      - name: Prepare release artifacts
+        if: steps.version.outputs.exists == 'false'
+        run: |
+          mkdir -p release-artifacts
+          cp android/app/build/outputs/apk/release/app-release.apk \
+            "release-artifacts/notee-${{ steps.version.outputs.tag }}-release.apk"
+          cp android/app/build/outputs/bundle/release/app-release.aab \
+            "release-artifacts/notee-${{ steps.version.outputs.tag }}-release.aab"
+
+      - name: Create GitHub release
+        if: steps.version.outputs.exists == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: ${{ steps.version.outputs.tag }}
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+          files: |
+            release-artifacts/notee-${{ steps.version.outputs.tag }}-release.apk
+            release-artifacts/notee-${{ steps.version.outputs.tag }}-release.aab
+
+      - name: Summarize skipped release
+        if: steps.version.outputs.exists == 'true'
+        run: |
+          {
+            echo "### Release skipped"
+            echo ""
+            echo "Tag \`${{ steps.version.outputs.tag }}\` already exists. Checks passed, but no new release was created."
+            echo "Bump \`expo.version\` in \`app.json\` (or pass a new \`tag\` input via workflow_dispatch) to publish a release."
+          } >> "$GITHUB_STEP_SUMMARY"

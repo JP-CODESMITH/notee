@@ -2,8 +2,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { FlatList, Image, Text, TouchableOpacity, View } from 'react-native';
-import { Checkbox } from 'react-native-paper';
-import RenderHTML from 'react-native-render-html';
 import { SafeAreaView } from 'react-native-safe-area-context'; // @ts-ignore
 import {
   SELECTION_BAR_CLEARANCE,
@@ -149,36 +147,6 @@ export default function HomeScreen() {
       return () => {};
     }, []),
   );
-
-  const toggleTodo = async (noteId: string, todoId: string) => {
-    const updated = notes.map((n) => {
-      if (n.id === noteId) {
-        return {
-          ...n,
-          rich: n.rich.map((t: any) =>
-            t.id === todoId ? { ...t, checked: !t.checked } : t,
-          ),
-        };
-      }
-      return n;
-    });
-
-    setNotes(updated);
-
-    const dbString = await AsyncStorage.getItem('notesDB');
-    if (dbString) {
-      const db = JSON.parse(dbString);
-      const note = updated.find((n) => n.id === noteId);
-
-      if (note) {
-        const category = note.type || note.category || 'idea';
-        db[category] = updated.filter(
-          (n) => (n.type || n.category) === category,
-        );
-        await AsyncStorage.setItem('notesDB', JSON.stringify(db));
-      }
-    }
-  };
 
   const pinnedNotes = notes.filter(
     (item) => item.pin === true && item.finished === false,
